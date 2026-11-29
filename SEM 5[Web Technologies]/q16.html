@@ -1,0 +1,69 @@
+<!-- Build a simple JavaScript calculator that can perform basic arithmetic operations. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="calculator">
+    <input type="text" class="display" placeholder="0" readonly>
+    <div class="buttons">
+        <button>C</button>
+        <button>%</button>
+        <button>/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>-</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+
+        <button class="zero">0</button>
+        <button>.</button>
+        <button>=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.querySelector(".display");
+    const buttons = document.querySelectorAll(".buttons button");
+    let current = "";
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const value = btn.textContent;
+
+            if (value === "C") {
+                current = "";
+                display.value = "";
+            } else if (value === "=") {
+                try {
+                    const expression = current.replace(/%/g, "/100");
+                    const result = Function(`"use strict"; return (${expression})`)();
+                    display.value = Number.isFinite(result) ? result : "Error";
+                    current = Number.isFinite(result) ? String(result) : "";
+                } catch {
+                    display.value = "Error";
+                    current = "";
+                }
+            } else {
+                current += value;
+                display.value = current;
+            }
+        });
+    });
+</script>
+</body>
+</html>
