@@ -1,4 +1,4 @@
-//Write a C program to show the CRC Algorithm.
+// Simulate Cyclic Redundancy Check (CRC) Error Detection Algorithm for Noisy
 
 #include <stdio.h>
 #include <string.h>
