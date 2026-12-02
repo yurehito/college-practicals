@@ -1,48 +1,95 @@
 <!-- Design an image gallery using HTML and CSS with proper padding and border.  -->
-<!DOCTYPEhtml>
-<htmllang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Responsive Image Gallery</title>
-    <linkrel="stylesheet"href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f2f2f2;
+        }
+
+        .gallery-header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            margin: 0;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
-    <headerclass="gallery-header">
+
+    <header class="gallery-header">
         <h1>Our Visual Gallery</h1>
         <p>A beautiful collection of modern photography</p>
     </header>
-    <mainclass="gallery-container">
-        <!-- Gallery Item 1 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Scenic mountain range under cloudy sky">
-            <figcaptionclass="gallery-caption">Mountain Adventure</figcaption>
+
+    <main class="gallery-container">
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1018/400/300" alt="Mountain">
+            <figcaption class="gallery-caption">Mountain Adventure</figcaption>
         </figure>
-        <!-- Gallery Item 2 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Calm ocean waves at sunset">
-            <figcaptionclass="gallery-caption">Serene Ocean</figcaption>
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1015/400/300" alt="Ocean">
+            <figcaption class="gallery-caption">Serene Ocean</figcaption>
         </figure>
-        <!-- Gallery Item 3 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Lush green forest path">
-            <figcaptionclass="gallery-caption">Forest Pathway</figcaption>
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1011/400/300" alt="Forest">
+            <figcaption class="gallery-caption">Forest Pathway</figcaption>
         </figure>
-        <!-- Gallery Item 4 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Sprawling neon lights city skyline">
-            <figcaptionclass="gallery-caption">City Neon Lights</figcaption>
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1012/400/300" alt="City">
+            <figcaption class="gallery-caption">City Neon Lights</figcaption>
         </figure>
-        <!-- Gallery Item 5 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Golden desert sand dunes">
-            <figcaptionclass="gallery-caption">Desert Dunes</figcaption>
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1002/400/300" alt="Desert">
+            <figcaption class="gallery-caption">Desert Dunes</figcaption>
         </figure>
-        <!-- Gallery Item 6 -->
-        <figureclass="gallery-item">
-            <imgsrc="https://picsum.photos"alt="Close-up of fresh morning dew drops on a leaf">
-            <figcaptionclass="gallery-caption">Morning Dew</figcaption>
+
+        <figure class="gallery-item">
+            <img src="https://picsum.photos/id/1020/400/300" alt="Nature">
+            <figcaption class="gallery-caption">Morning Dew</figcaption>
         </figure>
+
     </main>
+
 </body>
 </html>

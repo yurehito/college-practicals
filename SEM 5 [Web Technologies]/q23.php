@@ -1,26 +1,20 @@
-<!--
-23. Write a PHP script to connect to a MySQL database and fetch data from a table.
--->
+<!-- 23. Write a PHP script to connect to a MySQL database and fetch data from a table. -->
 
 <?php
+// Connect to MySQL database
+$conn = new mysqli("localhost", "phpuser", "php123", "mydatabase");
 
-$conn = new mysqli("localhost", "root", "");
-
+// Check connection
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-$conn->query("CREATE DATABASE IF NOT EXISTS mydatabase");
-$conn->select_db("mydatabase");
-
-$conn->query("CREATE TABLE IF NOT EXISTS students (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL
-)");
-
+// Fetch data from students table
 $result = $conn->query("SELECT * FROM students");
 
+if (!$result) {
+    die("Query failed: " . $conn->error);
+}
 ?>
 
 <!DOCTYPE html>
@@ -43,20 +37,17 @@ $result = $conn->query("SELECT * FROM students");
     if ($result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
     ?>
-
-    <tr>
-        <td><?php echo htmlspecialchars($row["id"]); ?></td>
-        <td><?php echo htmlspecialchars($row["name"]); ?></td>
-        <td><?php echo htmlspecialchars($row["email"]); ?></td>
-    </tr>
-
+        <tr>
+            <td><?php echo htmlspecialchars($row["id"]); ?></td>
+            <td><?php echo htmlspecialchars($row["name"]); ?></td>
+            <td><?php echo htmlspecialchars($row["email"]); ?></td>
+        </tr>
     <?php
         }
     } else {
         echo "<tr><td colspan='3'>No records found.</td></tr>";
     }
     ?>
-
 </table>
 
 </body>

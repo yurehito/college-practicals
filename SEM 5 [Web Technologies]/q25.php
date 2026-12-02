@@ -1,30 +1,24 @@
-<!--
-23. Write a PHP script to connect to a MySQL database and fetch data from a table.
--->
+<!-- 23. Write a PHP script to connect to a MySQL database and fetch data from a table. -->
 
 <?php
 
-$conn = new mysqli("localhost", "root", "");
+// Connect to MySQL database
+$conn = new mysqli("localhost", "phpuser", "php123", "mydatabase");
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-$conn->query("CREATE DATABASE IF NOT EXISTS mydatabase");
-$conn->select_db("mydatabase");
-
-$conn->query("CREATE TABLE IF NOT EXISTS students (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL
-)");
-
+// Check whether students table is empty
 $check = $conn->query("SELECT COUNT(*) AS total FROM students");
 $row = $check->fetch_assoc();
 
+// Insert sample records if table is empty
 if ($row["total"] == 0) {
 
-    $stmt = $conn->prepare("INSERT INTO students (name, email) VALUES (?, ?)");
+    $stmt = $conn->prepare(
+        "INSERT INTO students (name, email) VALUES (?, ?)"
+    );
 
     $students = [
         ["Rahul", "rahul@gmail.com"],
@@ -43,6 +37,7 @@ if ($row["total"] == 0) {
     $stmt->close();
 }
 
+// Fetch student records
 $result = $conn->query("SELECT * FROM students");
 
 ?>
