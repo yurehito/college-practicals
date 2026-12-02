@@ -1,19 +1,27 @@
- <!-- Style a form input field with custom border, padding, and background color.  -->
+<!-- Style a form input field with custom border, padding, and background color.  -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Styled Input Field</title>
+
     <style>
-        input{
-            border: rgb(164, 224, 248);
+        input {
+            border: 2px solid rgb(164, 224, 248);
             padding: 10px;
             background-color: blueviolet;
+            color: white;
             border-radius: 10px;
+        }
+
+        input::placeholder {
+            color: white;
         }
     </style>
 </head>
 <body>
-    <h2>Styled From Input</h2>
+    <h2>Styled Form Input</h2>
 
     <label for="name">Name:</label>
     <input type="text" id="name" placeholder="Enter your name">

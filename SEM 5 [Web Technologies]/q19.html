@@ -1,12 +1,13 @@
 <!-- . Build a form with input fields for name and email. When the form is submitted, use
 innerHTML to display a confirmation message with the entered name and email on
 the webpage. -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Confirmation</title>
+
     <style>
         #displayArea {
             margin-top: 15px;
@@ -14,21 +15,46 @@ the webpage. -->
     </style>
 </head>
 <body>
-    <formid="userFrom"onsubmit="Submitf(event)">
-        <inputtype="text"id="uname"placeholder="Name required"><br>
-        <inputtype="email"id="uemail"placeholder="Email required"><br>
-        <buttonid="submit"type="submit"value="Submit">Submit</button>
+    <form id="userForm">
+        <label for="uname">Name:</label>
+        <input type="text" id="uname" placeholder="Enter your name" required>
+        <br><br>
+
+        <label for="uemail">Email:</label>
+        <input type="email" id="uemail" placeholder="Enter your email" required>
+        <br><br>
+
+        <button type="submit">Submit</button>
     </form>
-    <divid="displayArea"></div>
+
+    <div id="displayArea"></div>
+
     <script>
-        // document.getElementById('userForm').addEventListener('submit',
-            function Submitf(e) {
-                e.preventDefault();
-                const name = document.getElementById('uname').value;
-                const email = document.getElementById('uemail').value;
-                document.getElementById('displayArea').
-                    innerHTML = `<b>Success!</b> Confirmed: ${name} (${email})`;
+        document.getElementById("userForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("uname").value;
+            const email = document.getElementById("uemail").value;
+
+            // Escape user input before inserting it into innerHTML.
+            function escapeHTML(value) {
+                return value.replace(/[&<>"']/g, function(character) {
+                    const entities = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;"
+                    };
+
+                    return entities[character];
+                });
             }
+
+            document.getElementById("displayArea").innerHTML =
+                "<b>Success!</b> Confirmed: " +
+                escapeHTML(name) + " (" + escapeHTML(email) + ")";
+        });
     </script>
 </body>
 </html>

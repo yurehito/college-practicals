@@ -1,62 +1,87 @@
 <!-- Build a registration form with fields for name, email, password, date of birth, address
 and other such fields with a submit button. Include appropriate input types, labels and
 placeholders -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
-    <title>registration form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
     <style>
         body {
-            display: flex;
-            height: 100dvh;
-            justify-content: center;
-            align-items: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f2f2f2;
         }
+
         form {
-            width: max(50vw, 400px);
+            max-width: 450px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        form div {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            justify-content: center;
+            margin-bottom: 12px;
         }
-        formdiv {
-            display: flex;
-            flex-direction: column;
-        }
-        formdivinput, textarea {
-            padding: 5px;
-            border-radius: 5px;
-        }
-        button {
+
+        input, textarea {
             padding: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
     <form>
+        <h2>Registration Form</h2>
+
         <div>
-            <labelfor="name">Name:</label>
-            <inputtype="text"name="name"id="name"placeholder="John Doe">
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name"
+                   placeholder="John Doe" required>
         </div>
+
         <div>
-            <labelfor="email">Email:</label>
-            <inputtype="email"name="email"id="email"placeholder="mail@example.com">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email"
+                   placeholder="mail@example.com" required>
         </div>
+
         <div>
-            <labelfor="password">Password</label>
-            <inputtype="password"name="password"id="password"placeholder="Choose a password">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password"
+                   placeholder="Choose a password" required>
         </div>
+
         <div>
-            <labelfor="dob">Date of birth</label>
-            <inputtype="date"name="dob"id="dob"placeholder="01-01-1970">
+            <label for="dob">Date of Birth:</label>
+            <input type="date" name="dob" id="dob" required>
         </div>
+
         <div>
-            <labelfor="address">Address</label>
-            <textareaname="address"id="address"placeholder="Enter your address here"rows="5"></textarea>
+            <label for="address">Address:</label>
+            <textarea name="address" id="address"
+                      placeholder="Enter your address here"
+                      rows="5" required></textarea>
         </div>
-        <buttontype="submit">Submit</button>
+
+        <button type="submit">Submit</button>
     </form>
 </body>
 </html>

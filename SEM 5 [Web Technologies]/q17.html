@@ -1,27 +1,33 @@
 <!-- Create a button that, when clicked, appends a new paragraph element with a specific
 text content to an existing div element. -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Paragraph</title>
+
     <style>
         .container {
-            border: 1pxsolidblack;
+            border: 1px solid black;
             padding: 10px;
             margin-top: 10px;
         }
     </style>
 </head>
 <body>
-    <buttonid="addBTN">Add Paragraph </button>
-    <divid="container"></div>
+    <button type="button" id="addBTN">Add Paragraph</button>
+
+    <div id="container" class="container"></div>
+
     <script>
-        document.getElementById('addBTN').addEventListener('click', function () {
-            const p = document.createElement('p');
-            p.innerText = 'New dynamic paragraph appended successfully';
-            document.getElementById('container').appendChild(p)
+        document.getElementById("addBTN").addEventListener("click", function() {
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent =
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
+
+            document.getElementById("container").appendChild(paragraph);
         });
     </script>
 </body>

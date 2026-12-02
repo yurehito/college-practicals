@@ -1,24 +1,31 @@
 <!-- Create a list of items. Add a click event listener to each item so that when clicked, the
 background color of the clicked item changes. -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Change Background Color</title>
 </head>
 <body>
-    <ulid="list">
-        <h2>My Lists of Items</h2>
-        <li>first item</li>
-        <li>second item</li>
-        <li>third item</li>
-        <li>fourth item</li>
+    <h2>My List of Items</h2>
+
+    <ul id="list">
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+        <li>Fourth item</li>
     </ul>
+
     <script>
-        const list = document.getElementById('list');
-        list.addEventListener('click', (e) => {
-            e.target.style.backgroundColor = '#f00';
+        const list = document.getElementById("list");
+
+        list.addEventListener("click", function(event) {
+            const clickedItem = event.target.closest("li");
+
+            if (clickedItem && list.contains(clickedItem)) {
+                clickedItem.style.backgroundColor = "#5C4033";
+            }
         });
     </script>
 </body>

@@ -1,34 +1,46 @@
- <!-- Implement a CSS tooltip that displays additional information when hovering over an element.  -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!-- Implement a CSS tooltip that displays additional information when hovering over an element.  -->
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Tooltip</title>
+
     <style>
-    .tooltip {
-        position: relative;
-        display: inline-block;
-        border-bottom: 1pxdottedblack;
-        cursor: pointer;
-    }
-    .tooltiptext {
-        visibility: hidden;
-        width: 130px;
-        background-color: black;
-        color: #fff;
-        text-align: center;
-        border-radius: 6px;
-        padding: 5px0;
-        position: absolute;
-        z-index: 1;
-    }
-    .tooltip:hover.tooltiptext {
-      visibility: visible;
-    }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted black;
+            cursor: pointer;
+        }
+
+        .tooltiptext {
+            visibility: hidden;
+            width: 130px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -65px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
     </style>
 </head>
-<body>  
+<body>
     <h2>Basic CSS Tooltip Code</h2>
     <p>Move the mouse over the text below:</p>
-    <divclass="tooltip">Hover over me
-       <spanclass="tooltiptext">Some tooltip text</span>
+
+    <div class="tooltip">
+        Hover over me
+        <span class="tooltiptext">So you hovered!</span>
     </div>
 </body>
+</html>

@@ -2,30 +2,47 @@
 form is submitted, use an alert to display a success message if the password and
 confirm password values matches, otherwise show an error alert. Use JavaScript for
 the validation. -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
-    <title>Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Validation</title>
 </head>
 <body>
-    <formonsubmit="handleSubmit(event)">
-        <inputtype="email"name="email"id="email"placeholder="Email address">
-        <inputtype="password"name="pass"id="pass"placeholder="Password">
-        <inputtype="password"name="cpass"id="cpass"placeholder="Confirm Password">
-        <inputtype="submit"value="Submit">
+    <form id="myForm">
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email"
+               placeholder="Email address" required>
+        <br><br>
+
+        <label for="pass">Password:</label>
+        <input type="password" name="pass" id="pass"
+               placeholder="Password" required>
+        <br><br>
+
+        <label for="cpass">Confirm Password:</label>
+        <input type="password" name="cpass" id="cpass"
+               placeholder="Confirm Password" required>
+        <br><br>
+
+        <button type="submit">Submit</button>
     </form>
+
     <script>
-        const pass = document.getElementById('pass');
-        const cpass = document.getElementById('cpass');
-        function handleSubmit(e) {
-            e.preventDefault();
-            if (pass.value === cpass.value)
-                alert("Success");
-            else
-                alert("Error: Passwords don't match");
-        }
+        const form = document.getElementById("myForm");
+        const pass = document.getElementById("pass");
+        const cpass = document.getElementById("cpass");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (pass.value === cpass.value) {
+                alert("Success: Passwords match!");
+            } else {
+                alert("Error: Passwords do not match.");
+            }
+        });
     </script>
 </body>
 </html>

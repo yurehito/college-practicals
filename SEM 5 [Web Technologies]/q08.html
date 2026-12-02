@@ -1,25 +1,35 @@
 <!-- Create a dropdown select menu (<select>) with multiple options.  -->
-<!DOCTYPEhtml>
-<htmllang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <metacharset="UTF-8">
-    <metaname="viewport"content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Menu</title>
 </head>
 <body>
-    <form>
-        <selectname="OS"id="OS">
-            <optionvalue="Windows">Windows</option>
-            <optionvalue="Linux">Linux</option>
-            <optionvalue="mac">MacOS</option>
+    <form id="osForm">
+        <label for="OS">Choose an operating system:</label>
+
+        <select name="OS" id="OS">
+            <option value="Windows">Windows</option>
+            <option value="Linux">Linux</option>
+            <option value="macOS">MacOS</option>
         </select>
-        <inputtype="button"id="btn"value="Submit">
+
+        <button type="submit">Submit</button>
     </form>
+
+    <p id="result"></p>
+
     <script>
-        const sElm = document.getElementById("OS");
-        document.getElementById("btn").addEventListener("click", () => {
-            document.body.innerHTML += sElm.value;
-        })
+        const form = document.getElementById("osForm");
+        const selectElement = document.getElementById("OS");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            result.textContent = "Selected OS: " + selectElement.value;
+        });
     </script>
 </body>
 </html>
